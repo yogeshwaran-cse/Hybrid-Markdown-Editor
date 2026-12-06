@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+node_modules/**
+src/**
+webview/**
+tests/**
+tsconfig.json
+vitest.config.ts
+esbuild.js
+package-lock.json
+.gitignore
+markdown-editor-extension-guide.md
+dummy.md
+*.vsix
+**/*.map
+**/*.ts

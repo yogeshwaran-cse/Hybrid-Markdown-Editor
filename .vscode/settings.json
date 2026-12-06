@@ -1,0 +1,8 @@
+{
+  "workbench.editorAssociations": {
+    "*.md": "hybridMarkdown.editor",
+    "*.markdown": "hybridMarkdown.editor"
+  },
+  "hybridMarkdown.defaultMode": "live",
+  "hybridMarkdown.openLivePreviewFirst": true
+}

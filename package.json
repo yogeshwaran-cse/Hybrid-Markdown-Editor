@@ -1,0 +1,167 @@
+{
+  "name": "markdown-hybrid-editor",
+  "displayName": "Hybrid Markdown Editor",
+  "description": "Obsidian-style hybrid live-preview Markdown editor for VS Code with cursor-aware syntax reveal, interactive widgets, and seamless TextDocument sync.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yogeshwaran-cse/ME-markdown-editor.git"
+  },
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization",
+    "Formatters"
+  ],
+  "keywords": [
+    "markdown",
+    "live preview",
+    "hybrid",
+    "wysiwyg",
+    "obsidian",
+    "codemirror"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "build": "node esbuild.js --production",
+    "build:dev": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "npm run check && npm run build && npm test"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "hybridMarkdown.editor",
+        "displayName": "Hybrid Markdown Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          },
+          {
+            "filenamePattern": "*.markdown"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "hybridMarkdown.openSource",
+        "title": "Open Raw Markdown Source",
+        "category": "Hybrid Markdown",
+        "icon": "$(code)"
+      },
+      {
+        "command": "hybridMarkdown.openHybrid",
+        "title": "Open in Hybrid Markdown Editor",
+        "category": "Hybrid Markdown",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "hybridMarkdown.toggleMode",
+        "title": "Toggle Live Preview / Pure Preview",
+        "category": "Hybrid Markdown",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "hybridMarkdown.openSettings",
+        "title": "Open Extension Settings",
+        "category": "Hybrid Markdown",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "hybridMarkdown.setAsDefaultEditor",
+        "title": "Set as Default Editor for Markdown Files",
+        "category": "Hybrid Markdown"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "hybridMarkdown.toggleMode",
+          "when": "activeCustomEditorId == hybridMarkdown.editor",
+          "group": "navigation@1"
+        },
+        {
+          "command": "hybridMarkdown.openSource",
+          "when": "activeCustomEditorId == hybridMarkdown.editor",
+          "group": "navigation@2"
+        },
+        {
+          "command": "hybridMarkdown.openHybrid",
+          "when": "(resourceExtname == .md || resourceExtname == .markdown) && activeCustomEditorId != hybridMarkdown.editor",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Hybrid Markdown Editor",
+      "properties": {
+        "hybridMarkdown.defaultMode": {
+          "type": "string",
+          "enum": [
+            "live",
+            "preview"
+          ],
+          "default": "live",
+          "description": "Default view mode when opening a Markdown document."
+        },
+        "hybridMarkdown.openLivePreviewFirst": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, automatically writes *.md and *.markdown into workbench.editorAssociations and switches raw Markdown tabs to Live Preview on activation."
+        },
+        "hybridMarkdown.maxWidth": {
+          "type": "number",
+          "default": 860,
+          "minimum": 0,
+          "description": "Maximum width (in px) for the Markdown editor column. Set to 0 for full width."
+        },
+        "hybridMarkdown.showToolbar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the compact formatting and mode switcher toolbar at the top of the editor."
+        },
+        "hybridMarkdown.enableMath": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render inline ($...$) and block ($$...$$) LaTeX math using KaTeX."
+        },
+        "hybridMarkdown.enableMermaid": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render fenced ```mermaid code blocks as SVG diagrams."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-markdown": "^6.3.2",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/language-data": "^6.5.1",
+    "@codemirror/search": "^6.5.10",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.5",
+    "@lezer/common": "^1.2.3",
+    "@lezer/highlight": "^1.2.1",
+    "@lezer/markdown": "^1.4.2",
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.13.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "katex": "^0.16.21",
+    "mermaid": "^11.4.1",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}
