@@ -3,7 +3,7 @@
   "displayName": "Hybrid Markdown Editor",
   "description": "Obsidian-style hybrid live-preview Markdown editor for VS Code with cursor-aware syntax reveal, interactive widgets, and seamless TextDocument sync.",
   "version": "0.1.0",
-  "publisher": "local-dev",
+  "publisher": "yogeshwaran",
   "license": "MIT",
   "repository": {
     "type": "git",
